@@ -1,0 +1,275 @@
+
+<style>
+h2.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.section-title{font-size:13px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.kpi{background:var(--surface-1);border-radius:var(--radius);padding:12px 14px}
+.kpi-label{font-size:12px;color:var(--text-secondary);margin:0 0 4px}
+.kpi-value{font-size:22px;font-weight:500;color:var(--text-primary);margin:0}
+.kpi-sub{font-size:12px;color:var(--text-muted);margin:2px 0 0}
+.tab-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab-btn{background:none;border:0.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 14px;font-size:13px;cursor:pointer;color:var(--text-secondary)}
+.tab-btn.active{background:var(--surface-2);border-color:var(--border-stronger);color:var(--text-primary);font-weight:500}
+.section{display:none}
+.section.visible{display:block}
+.chart-wrap{position:relative;width:100%;margin-bottom:1.5rem}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:12px;color:var(--text-secondary)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend-sq{width:10px;height:10px;border-radius:2px;display:inline-block}
+.divider{border:none;border-top:0.5px solid var(--border);margin:1.5rem 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.two-col{grid-template-columns:1fr}}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--radius);font-weight:500}
+.badge-ok{background:#eaf3de;color:#3b6d11}
+.badge-warn{background:#FAECE7;color:#993C1D}
+.badge-bad{background:#FCEBEB;color:#A32D2D}
+.desv-table{width:100%;font-size:13px;border-collapse:collapse}
+.desv-table th{font-weight:500;color:var(--text-secondary);text-align:left;padding:6px 8px;border-bottom:0.5px solid var(--border)}
+.desv-table td{padding:6px 8px;border-bottom:0.5px solid var(--border);color:var(--text-primary)}
+.pos{color:#3b6d11}.neg{color:#A32D2D}
+.staff-card{background:var(--surface-1);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
+.staff-name{font-size:14px;font-weight:500;color:var(--text-primary)}
+.staff-row{display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-top:4px}
+</style>
+
+<h2 class="sr-only">Dashboard de resultados Los del 23: estado de resultados, control de desvíos, proyección de inflación y estructura salarial.</h2>
+
+<div style="padding:1rem 0">
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+  <div>
+    <div style="font-size:20px;font-weight:500;color:var(--text-primary)">Los del 23</div>
+    <div style="font-size:13px;color:var(--text-secondary)">Presupuesto Económico · Cafetería ficticia · Trabajo práctico</div>
+  </div>
+</div>
+
+<div class="tab-row">
+  <button class="tab-btn active" onclick="show('modelo')">Modelo resuelto</button>
+  <button class="tab-btn" onclick="show('plantilla')">Nuestra plantilla</button>
+  <button class="tab-btn" onclick="show('desvios')">Control de desvíos</button>
+  <button class="tab-btn" onclick="show('inflacion')">Inflación y ajuste</button>
+  <button class="tab-btn" onclick="show('sueldos')">Sueldos y RRHH</button>
+</div>
+
+<!-- MODELO RESUELTO -->
+<div id="sec-modelo" class="section visible">
+  <p class="section-title">Hoja 2 · Estado de resultados — caso Los del 23</p>
+  <div class="kpi-row">
+    <div class="kpi"><p class="kpi-label">Ventas netas</p><p class="kpi-value">$4.770.000</p><p class="kpi-sub">477 cubiertos · $10.000 ticket</p></div>
+    <div class="kpi"><p class="kpi-label">EBITDA</p><p class="kpi-value">$383.600</p><p class="kpi-sub">8,0% sobre ventas</p></div>
+    <div class="kpi"><p class="kpi-label">Resultado neto</p><p class="kpi-value">$183.600</p><p class="kpi-sub">3,8% sobre ventas</p></div>
+    <div class="kpi"><p class="kpi-label">Punto de equilibrio</p><p class="kpi-value">450 cub.</p><p class="kpi-sub">$4.500.000</p></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="legend-sq" style="background:#2a78d6"></span>Food Cost</span>
+    <span><span class="legend-sq" style="background:#1baf7a"></span>Mano de Obra</span>
+    <span><span class="legend-sq" style="background:#eda100"></span>CIF</span>
+    <span><span class="legend-sq" style="background:#e34948"></span>Gastos</span>
+    <span><span class="legend-sq" style="background:#4a3aa7"></span>Resultado Neto</span>
+  </div>
+  <div class="chart-wrap" style="height:260px"><canvas id="c1" role="img" aria-label="Cascada de resultados modelo resuelto: ventas 4.770.000, costos acumulados y resultado neto 183.600">Cascada de resultados modelo resuelto Los del 23.</canvas></div>
+
+  <hr class="divider">
+  <p class="section-title">Composición de costos</p>
+  <div class="two-col">
+    <div class="chart-wrap" style="height:220px"><canvas id="c2" role="img" aria-label="Torta de composición de costos modelo resuelto">Food Cost 30%, MOD 42%, CIF 13%, Comercial 2%, Admin 5%, Amort 3%, Fin 2%.</canvas></div>
+    <div class="chart-wrap" style="height:220px"><canvas id="c3" role="img" aria-label="Indicadores clave modelo resuelto: margen contribución 68%, food cost 30%, resultado neto 3,8%">Indicadores clave en barras horizontales.</canvas></div>
+  </div>
+</div>
+
+<!-- PLANTILLA -->
+<div id="sec-plantilla" class="section">
+  <p class="section-title">Hoja 3 · Nuestra cafetería — datos cargados</p>
+  <div class="kpi-row">
+    <div class="kpi"><p class="kpi-label">Ventas netas</p><p class="kpi-value">$18.847.400</p><p class="kpi-sub">2.860 cubiertos · $6.590 ticket</p></div>
+    <div class="kpi"><p class="kpi-label">EBITDA</p><p class="kpi-value">$4.654.275</p><p class="kpi-sub">24,7% sobre ventas</p></div>
+    <div class="kpi"><p class="kpi-label">Resultado neto</p><p class="kpi-value">$4.654.275</p><p class="kpi-sub">24,7% sobre ventas</p></div>
+    <div class="kpi"><p class="kpi-label">Punto de equilibrio</p><p class="kpi-value">1.822 cub.</p><p class="kpi-sub">$12.002.878</p></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="legend-sq" style="background:#2a78d6"></span>Food Cost</span>
+    <span><span class="legend-sq" style="background:#1baf7a"></span>Mano de Obra</span>
+    <span><span class="legend-sq" style="background:#eda100"></span>CIF</span>
+    <span><span class="legend-sq" style="background:#e34948"></span>Admin</span>
+    <span><span class="legend-sq" style="background:#4a3aa7"></span>Resultado Neto</span>
+  </div>
+  <div class="chart-wrap" style="height:260px"><canvas id="c4" role="img" aria-label="Cascada de resultados nuestra cafetería: ventas 18.847.400, resultado neto 4.654.275">Cascada estado de resultados cafetería.</canvas></div>
+
+  <hr class="divider">
+  <p class="section-title">Composición de costos y comparativa de indicadores</p>
+  <div class="two-col">
+    <div class="chart-wrap" style="height:220px"><canvas id="c5" role="img" aria-label="Torta costos nuestra cafetería">Food Cost 32%, MOD 25.6%, CIF 4.8%, Admin 12.9%, Resultado 24.7%.</canvas></div>
+    <div class="chart-wrap" style="height:220px"><canvas id="c6" role="img" aria-label="Comparativa indicadores modelo vs plantilla">Comparativa MC ratio, Food Cost y margen neto.</canvas></div>
+  </div>
+</div>
+
+<!-- DESVÍOS -->
+<div id="sec-desvios" class="section">
+  <p class="section-title">Hoja 4 · Control presupuestario — real vs. presupuestado</p>
+  <div class="kpi-row">
+    <div class="kpi"><p class="kpi-label">Desvío ventas</p><p class="kpi-value neg">−$270.000</p><p class="kpi-sub">−5,7% desfavorable</p></div>
+    <div class="kpi"><p class="kpi-label">Desvío resultado</p><p class="kpi-value neg">−$357.600</p><p class="kpi-sub">−194,8% vs presup.</p></div>
+    <div class="kpi"><p class="kpi-label">Resultado real</p><p class="kpi-value neg">−$174.000</p><p class="kpi-sub">Pérdida neta</p></div>
+    <div class="kpi"><p class="kpi-label">Food Cost real</p><p class="kpi-value">31,0%</p><p class="kpi-sub">Objetivo: 30%</p></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="legend-sq" style="background:#2a78d6"></span>Presupuestado</span>
+    <span><span class="legend-sq" style="background:#e34948"></span>Real</span>
+  </div>
+  <div class="chart-wrap" style="height:300px"><canvas id="c7" role="img" aria-label="Comparativa real vs presupuestado por línea de costos e ingresos">Barras agrupadas: presupuestado vs real por cada línea.</canvas></div>
+
+  <hr class="divider">
+  <p class="section-title">Desvíos en detalle</p>
+  <div class="chart-wrap" style="height:260px"><canvas id="c8" role="img" aria-label="Desvíos en porcentaje por línea de resultados">Barras horizontales con desvío % por línea.</canvas></div>
+
+  <table class="desv-table" style="margin-top:1rem">
+    <thead><tr><th>Línea</th><th>Presup.</th><th>Real</th><th>Desvío $</th><th>Desvío %</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Ventas Netas</td><td>$4.770.000</td><td>$4.500.000</td><td class="neg">−$270.000</td><td class="neg">−5,7%</td><td><span class="badge badge-bad">Desfavorable</span></td></tr>
+      <tr><td>Food Cost</td><td>$1.431.000</td><td>$1.395.000</td><td class="neg">+$36.000</td><td class="neg">+2,5%</td><td><span class="badge badge-bad">Sobrecosto</span></td></tr>
+      <tr><td>MOD + Cargas</td><td>$2.000.000</td><td>$2.080.000</td><td class="neg">−$80.000</td><td class="neg">−4,0%</td><td><span class="badge badge-warn">Revisar</span></td></tr>
+      <tr><td>CIF</td><td>$600.000</td><td>$640.000</td><td class="neg">−$40.000</td><td class="neg">−6,7%</td><td><span class="badge badge-warn">Revisar</span></td></tr>
+      <tr><td>Gtos. Comerc.</td><td>$95.400</td><td>$99.000</td><td class="neg">−$3.600</td><td class="neg">−3,8%</td><td><span class="badge badge-ok">Leve</span></td></tr>
+      <tr><td>Gtos. Admin.</td><td>$260.000</td><td>$260.000</td><td>$0</td><td>0%</td><td><span class="badge badge-ok">OK</span></td></tr>
+      <tr><td>Resultado Neto</td><td>$183.600</td><td>−$174.000</td><td class="neg">−$357.600</td><td class="neg">−194,8%</td><td><span class="badge badge-bad">Pérdida</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- INFLACIÓN -->
+<div id="sec-inflacion" class="section">
+  <p class="section-title">Hoja 5 · Inflación y ajuste de precios — proyección 6 meses</p>
+  <div class="kpi-row">
+    <div class="kpi"><p class="kpi-label">Inflación mensual</p><p class="kpi-value">5,0%</p><p class="kpi-sub">estimada</p></div>
+    <div class="kpi"><p class="kpi-label">CVU inicial</p><p class="kpi-value">$3.200</p><p class="kpi-sub">por cubierto</p></div>
+    <div class="kpi"><p class="kpi-label">CVU mes 5</p><p class="kpi-value">$4.084</p><p class="kpi-sub">+27,6% acumulado</p></div>
+    <div class="kpi"><p class="kpi-label">Umbral ajuste</p><p class="kpi-value">8%</p><p class="kpi-sub">acumulado CVU</p></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="legend-sq" style="background:#2a78d6"></span>CVU del plato</span>
+    <span><span class="legend-sq" style="background:#1baf7a"></span>PV sugerido (ajustado)</span>
+    <span><span class="legend-sq" style="background:#eda100"></span>PV si no ajusto</span>
+  </div>
+  <div class="chart-wrap" style="height:260px"><canvas id="c9" role="img" aria-label="Evolución CVU y precio de venta proyectado a 6 meses con inflación 5% mensual">Líneas de CVU, precio sugerido y precio sin ajuste.</canvas></div>
+
+  <hr class="divider">
+  <p class="section-title">Food Cost% si no se ajusta el precio de carta</p>
+  <div class="chart-wrap" style="height:200px"><canvas id="c10" role="img" aria-label="Food Cost porcentaje creciente si no se ajusta el precio, llega a 40.8% en mes 5">Barras food cost mes a mes sin ajuste de precios.</canvas></div>
+</div>
+
+<!-- SUELDOS -->
+<div id="sec-sueldos" class="section">
+  <p class="section-title">Hoja 6 · Organigrama y estructura salarial</p>
+  <div class="kpi-row">
+    <div class="kpi"><p class="kpi-label">Costo total RRHH</p><p class="kpi-value">$14.523.915</p><p class="kpi-sub">costo final consolidado</p></div>
+    <div class="kpi"><p class="kpi-label">Horario semana</p><p class="kpi-value">Partido</p><p class="kpi-sub">10:30–14:30 / 16:30–20:30</p></div>
+    <div class="kpi"><p class="kpi-label">Sábados</p><p class="kpi-value">09:30–14:30</p><p class="kpi-sub">gerente, camareros</p></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="legend-sq" style="background:#2a78d6"></span>Básico bruto</span>
+    <span><span class="legend-sq" style="background:#eda100"></span>Cargas patronales</span>
+    <span><span class="legend-sq" style="background:#1baf7a"></span>Prov. aguinaldo</span>
+  </div>
+  <div class="chart-wrap" style="height:240px"><canvas id="c11" role="img" aria-label="Estructura salarial por puesto: básico bruto, cargas patronales y aguinaldo">Barras apiladas por puesto: gerente, cocinero, camarero, limpieza.</canvas></div>
+
+  <hr class="divider">
+  <p class="section-title">Costo final por puesto</p>
+  <div class="chart-wrap" style="height:220px"><canvas id="c12" role="img" aria-label="Costo final total por puesto incluyendo multiplicidad de personal">Barras costo final total por puesto.</canvas></div>
+
+  <div style="margin-top:1rem">
+    <div class="staff-card">
+      <div class="staff-name">Gerente del Local <span style="font-size:12px;color:var(--text-secondary)">(fuera de convenio)</span></div>
+      <div class="staff-row"><span>Básico bruto: $2.200.000</span><span>Cargas: $638.000</span><span>Aguinaldo: $183.260</span><span style="color:var(--text-primary);font-weight:500">Costo final: $3.021.260</span></div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-name">Cocinero <span style="font-size:12px;color:var(--text-secondary)">(×2 — turno mañana 08:00–16:00 / tarde 14:00–22:00)</span></div>
+      <div class="staff-row"><span>Básico bruto: $1.770.076</span><span>Cargas: $495.621</span><span>Aguinaldo: $147.447</span><span style="color:var(--text-primary);font-weight:500">Costo final: $4.826.288</span></div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-name">Camarero <span style="font-size:12px;color:var(--text-secondary)">(×2 — horario partido)</span></div>
+      <div class="staff-row"><span>Básico bruto: $1.770.076</span><span>Cargas: $495.621</span><span>Aguinaldo: $147.447</span><span style="color:var(--text-primary);font-weight:500">Costo final: $4.826.288</span></div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-name">Limpieza <span style="font-size:12px;color:var(--text-secondary)">(×1)</span></div>
+      <div class="staff-row"><span>Básico bruto: $1.357.059</span><span>Cargas: $379.977</span><span>Aguinaldo: $113.043</span><span style="color:var(--text-primary);font-weight:500">Costo final: $1.850.079</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('visible');
+  event.target.classList.add('active');
+  if(!rendered[id]){rendered[id]=true;render(id);}
+}
+
+const rendered={modelo:false,plantilla:false,desvios:false,inflacion:false,sueldos:false};
+
+function fmt(v){return '$'+Math.abs(Math.round(v)).toLocaleString('es-AR')}
+
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gridC=isDark?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.07)';
+const txtC=isDark?'#c3c2b7':'#52514e';
+const baseOpts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:txtC,font:{size:11}},grid:{color:gridC}},y:{ticks:{color:txtC,font:{size:11},callback:v=>'$'+Math.round(v/1000)+'k'},grid:{color:gridC}}}};
+
+function waterfall(canvasId,labels,vals,colors){
+  const data=[];let run=0;
+  vals.forEach((v,i)=>{
+    if(i===0){data.push({x:labels[i],y:v,base:0});}
+    else if(i===vals.length-1){data.push({x:labels[i],y:v,base:0});}
+    else{data.push({x:labels[i],y:Math.abs(v),base:v<0?run+v:run});run+=v;}
+    if(i<vals.length-1&&i>0)run+=v;
+  });
+  new Chart(document.getElementById(canvasId),{type:'bar',data:{labels:labels,datasets:[{data:data.map(d=>d.y),backgroundColor:colors,borderRadius:4,base:data.map(d=>d.base)}]},options:{...baseOpts,scales:{x:{ticks:{color:txtC,font:{size:10}},grid:{color:gridC}},y:{ticks:{color:txtC,font:{size:11},callback:v=>'$'+Math.round(v/1000)+'k'},grid:{color:gridC}}}}});
+}
+
+function render(id){
+  if(id==='modelo'){
+    waterfall('c1',
+      ['Ventas','−Food Cost','−MOD','−CIF','R. Bruto','−Comerc.','−Admin.','EBITDA','−Amort.','−Financ.','R. Neto'],
+      [4770000,-1431000,-2000000,-600000,739000,-95400,-260000,383600,-120000,-80000,183600],
+      ['#1baf7a','#2a78d6','#1baf7a','#eda100','#1baf7a','#e34948','#e34948','#1baf7a','#eda100','#eda100','#4a3aa7']
+    );
+    new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:['Food Cost 30%','MOD 42%','CIF 13%','Comercial 2%','Admin 5%','Amort 3%','Financ 2%','Res. Neto 4%'],datasets:[{data:[30,41.9,12.6,2,5.5,2.5,1.7,3.8],backgroundColor:['#2a78d6','#1baf7a','#eda100','#e34948','#4a3aa7','#e87ba4','#eb6834','#008300'],borderWidth:2,borderColor:isDark?'#1a1a19':'#fcfcfb'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+    new Chart(document.getElementById('c3'),{type:'bar',data:{labels:['MC ratio 68%','Food Cost 30%','Margen neto 3.8%'],datasets:[{data:[68,30,3.8],backgroundColor:['#1baf7a','#2a78d6','#4a3aa7'],borderRadius:4}]},options:{...baseOpts,indexAxis:'y',scales:{x:{ticks:{color:txtC,font:{size:11},callback:v=>v+'%'},grid:{color:gridC}},y:{ticks:{color:txtC,font:{size:12}},grid:{display:false}}}}});
+  }
+  if(id==='plantilla'){
+    waterfall('c4',
+      ['Ventas','−Food Cost','−MOD','−CIF','R. Bruto','−Admin.','R. Neto'],
+      [18847400,-6031168,-4826288,-900000,7089944,-2435669,4654275],
+      ['#1baf7a','#2a78d6','#1baf7a','#eda100','#1baf7a','#e34948','#4a3aa7']
+    );
+    new Chart(document.getElementById('c5'),{type:'doughnut',data:{labels:['Food Cost 32%','MOD 25.6%','CIF 4.8%','Admin 12.9%','Res. Neto 24.7%'],datasets:[{data:[32,25.6,4.8,12.9,24.7],backgroundColor:['#2a78d6','#1baf7a','#eda100','#e34948','#4a3aa7'],borderWidth:2,borderColor:isDark?'#1a1a19':'#fcfcfb'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+    new Chart(document.getElementById('c6'),{type:'bar',data:{labels:['MC ratio','Food Cost','Margen neto'],datasets:[{label:'Modelo',data:[68,30,3.8],backgroundColor:'#2a78d6',borderRadius:4},{label:'Nuestra cafetería',data:[68,32,24.7],backgroundColor:'#1baf7a',borderRadius:4}]},options:{...baseOpts,scales:{x:{ticks:{color:txtC,font:{size:11}},grid:{color:gridC}},y:{ticks:{color:txtC,font:{size:11},callback:v=>v+'%'},grid:{color:gridC}}},plugins:{legend:{display:false}}}});
+  }
+  if(id==='desvios'){
+    new Chart(document.getElementById('c7'),{type:'bar',data:{labels:['Ventas','Food Cost','MOD','CIF','Comerc.','Admin.','R. Neto'],datasets:[{label:'Presupuestado',data:[4770000,1431000,2000000,600000,95400,260000,183600],backgroundColor:'#2a78d6',borderRadius:4},{label:'Real',data:[4500000,1395000,2080000,640000,99000,260000,-174000],backgroundColor:'#e34948',borderRadius:4}]},options:{...baseOpts,scales:{x:{ticks:{color:txtC,font:{size:10}},grid:{color:gridC}},y:{ticks:{color:txtC,font:{size:11},callback:v=>'$'+Math.round(v/1000)+'k'},grid:{color:gridC}}},plugins:{legend:{display:false}}}});
+    new Chart(document.getElementById('c8'),{type:'bar',data:{labels:['Ventas','Food Cost','MOD','CIF','Comerc.','R. Neto'],datasets:[{label:'Desvío %',data:[-5.7,2.5,-4.0,-6.7,-3.8,-194.8],backgroundColor:v=>v.raw>=0?'#e34948':'#1baf7a',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{color:txtC,font:{size:11},callback:v=>v+'%'},grid:{color:gridC}},y:{ticks:{color:txtC,font:{size:12}},grid:{display:false}}}}});
+  }
+  if(id==='inflacion'){
+    const meses=['Mes 0','Mes 1','Mes 2','Mes 3','Mes 4','Mes 5'];
+    const cvu=[3200,3360,3528,3704.4,3889.62,4084.1];
+    const pv=[10000,10500,11025,11576.25,12155.06,12762.82];
+    const pvFijo=[10000,10000,10000,10000,10000,10000];
+    new Chart(document.getElementById('c9'),{type:'line',data:{labels:meses,datasets:[{label:'CVU',data:cvu,borderColor:'#2a78d6',backgroundColor:'rgba(42,120,214,0.08)',borderWidth:2,pointRadius:4,tension:0.3},{label:'PV sugerido',data:pv,borderColor:'#1baf7a',backgroundColor:'rgba(27,175,122,0.06)',borderWidth:2,pointRadius:4,tension:0.3,borderDash:[]},{label:'PV fijo (sin ajuste)',data:pvFijo,borderColor:'#eda100',backgroundColor:'transparent',borderWidth:2,borderDash:[6,4],pointRadius:3,tension:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:txtC,font:{size:11}},grid:{color:gridC}},y:{ticks:{color:txtC,font:{size:11},callback:v=>'$'+Math.round(v).toLocaleString('es-AR')},grid:{color:gridC}}}}});
+    const fc=[32,33.6,35.28,37.04,38.9,40.84];
+    new Chart(document.getElementById('c10'),{type:'bar',data:{labels:meses,datasets:[{data:fc,backgroundColor:fc.map(v=>v>=38?'#e34948':v>=34?'#eda100':'#1baf7a'),borderRadius:4}]},options:{...baseOpts,scales:{x:{ticks:{color:txtC,font:{size:11}},grid:{color:gridC}},y:{min:28,ticks:{color:txtC,font:{size:11},callback:v=>v+'%'},grid:{color:gridC}}}}});
+  }
+  if(id==='sueldos'){
+    new Chart(document.getElementById('c11'),{type:'bar',data:{labels:['Gerente','Cocinero (×1)','Camarero (×1)','Limpieza'],datasets:[{label:'Básico bruto',data:[2200000,1770076,1770076,1357059],backgroundColor:'#2a78d6',borderRadius:0},{label:'Cargas patronales',data:[638000,495621,495621,379977],backgroundColor:'#eda100',borderRadius:0},{label:'Prov. aguinaldo',data:[183260,147447,147447,113043],backgroundColor:'#1baf7a',borderRadius:4}]},options:{...baseOpts,scales:{x:{ticks:{color:txtC,font:{size:11}},grid:{color:gridC},stacked:true},y:{stacked:true,ticks:{color:txtC,font:{size:11},callback:v=>'$'+Math.round(v/1000)+'k'},grid:{color:gridC}}},plugins:{legend:{display:false}}}});
+    new Chart(document.getElementById('c12'),{type:'bar',data:{labels:['Gerente','Cocinero (total ×2)','Camarero (total ×2)','Limpieza'],datasets:[{data:[3021260,4826288,4826288,1850079],backgroundColor:['#2a78d6','#1baf7a','#eda100','#4a3aa7'],borderRadius:4}]},options:{...baseOpts,indexAxis:'y',scales:{x:{ticks:{color:txtC,font:{size:10},callback:v=>'$'+Math.round(v/1000000).toFixed(1)+'M'},grid:{color:gridC}},y:{ticks:{color:txtC,font:{size:11}},grid:{display:false}}}}});
+  }
+}
+
+setTimeout(()=>{rendered.modelo=true;render('modelo');},100);
+</script>
